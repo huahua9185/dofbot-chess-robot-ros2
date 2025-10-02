@@ -1,0 +1,10 @@
+# 机械臂移动到指定位置服务
+geometry_msgs/Point target_position   # 目标位置(x, y, z in mm)
+float32 pitch                          # 俯仰角(度)
+float32 roll                           # 翻滚角(度)
+float32 yaw                            # 偏航角(度)
+float32 duration                       # 运动时间(秒)
+---
+bool success
+string message
+geometry_msgs/Point actual_position   # 实际到达位置

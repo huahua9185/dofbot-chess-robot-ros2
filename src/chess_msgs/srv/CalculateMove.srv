@@ -1,0 +1,9 @@
+# AI计算走法服务
+string fen                    # 当前棋盘FEN
+float32 time_limit            # 思考时间限制(秒)
+int32 skill_level             # 难度等级(0-20)
+---
+ChessMove move
+float32 evaluation            # 局面评估值
+bool success
+string message

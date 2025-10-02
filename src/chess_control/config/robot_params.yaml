@@ -1,0 +1,62 @@
+# DOFBOT机械臂参数配置
+
+# 关节限位(度)
+joint_limits:
+  joint1:
+    min: -90
+    max: 90
+  joint2:
+    min: -90
+    max: 90
+  joint3:
+    min: -90
+    max: 90
+  joint4:
+    min: -90
+    max: 90
+  joint5:
+    min: -90
+    max: 90
+  joint6:  # 夹爪
+    min: -180
+    max: 180
+
+# 运动参数
+motion:
+  max_velocity: 50        # 最大速度(度/秒)
+  max_acceleration: 100   # 最大加速度(度/秒²)
+  default_duration: 500   # 默认运动时间(毫秒)
+
+# 夹爪参数
+gripper:
+  open_angle: 0           # 完全张开角度
+  close_angle: 90         # 完全闭合角度
+  default_force: 50       # 默认夹持力度(0-100)
+  open_duration: 300      # 张开时间(毫秒)
+  close_duration: 500     # 闭合时间(毫秒)
+
+# 抓取参数
+grasp:
+  approach_height: 50     # 接近高度偏移(mm)
+  pick_height: 10         # 抓取高度偏移(mm)
+  lift_height: 50         # 提升高度(mm)
+  place_height: 10        # 放置高度偏移(mm)
+
+# 安全参数
+safety:
+  emergency_stop_enabled: true
+  soft_limits_enabled: true
+  collision_detection: true
+  max_speed_percent: 80   # 最大速度限制(百分比)
+
+# 串口配置
+serial:
+  port: "/dev/ttyUSB0"
+  baudrate: 115200
+  timeout: 1.0
+
+# 初始位置(关节角度,度)
+home_position: [0, 0, 0, 0, 0, 0]
+
+# 待命位置(关节角度,度)
+ready_position: [0, -30, 60, -30, 0, 0]

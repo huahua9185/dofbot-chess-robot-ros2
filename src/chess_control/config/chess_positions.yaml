@@ -1,0 +1,54 @@
+# 棋盘位置配置
+
+# 棋盘在世界坐标系中的参数
+board:
+  origin_x: -140.0        # a1格子的x坐标(mm)
+  origin_y: -140.0        # a1格子的y坐标(mm)
+  origin_z: 0.0           # 棋盘平面高度(mm)
+  square_size: 40.0       # 每个格子的边长(mm)
+
+# 棋子高度(mm)
+piece_heights:
+  pawn: 50
+  knight: 60
+  bishop: 65
+  rook: 55
+  queen: 75
+  king: 80
+
+# 墓地位置(放置被吃棋子)
+cemetery:
+  start_x: 220.0          # 墓地起始x坐标(棋盘右侧)
+  start_y: -140.0         # 墓地起始y坐标
+  spacing: 40.0           # 棋子间距(mm)
+  rows: 2                 # 墓地行数
+  cols: 8                 # 墓地列数
+
+# 手眼标定结果(运行标定程序后自动生成)
+calibration:
+  camera_to_world:
+    translation: [0.0, 0.0, 500.0]  # [x, y, z] in mm
+    rotation: [0.0, 0.0, 0.0, 1.0]  # [qx, qy, qz, qw]
+    calibrated: false
+    calibration_date: ""
+    reprojection_error: 0.0
+
+  world_to_base:
+    translation: [200.0, 0.0, 100.0]  # [x, y, z] in mm
+    rotation: [0.0, 0.0, 0.0, 1.0]    # [qx, qy, qz, qw]
+    calibrated: false
+    calibration_date: ""
+
+# 特殊位置
+special_positions:
+  # 预备位置(等待状态)
+  ready:
+    x: 0.0
+    y: 200.0
+    z: 150.0
+
+  # 观察位置(俯视棋盘)
+  observe:
+    x: 0.0
+    y: 0.0
+    z: 300.0

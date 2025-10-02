@@ -1,0 +1,8 @@
+# 棋盘标定服务
+string calibration_type       # 标定类型: "camera" | "hand_eye" | "board"
+int32 num_samples             # 采集样本数量
+---
+bool success
+string message
+float32 reprojection_error    # 重投影误差(像素)
+string calibration_file       # 标定结果文件路径

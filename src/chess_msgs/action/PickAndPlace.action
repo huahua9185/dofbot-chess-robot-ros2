@@ -1,0 +1,13 @@
+# 抓取和放置动作
+geometry_msgs/Point pick_position    # 抓取位置
+geometry_msgs/Point place_position   # 放置位置
+float32 gripper_angle                # 夹爪闭合角度(0-180)
+---
+# Result
+bool success
+string message
+float32 execution_time               # 执行时间(秒)
+---
+# Feedback
+string current_stage                 # 当前阶段: "approaching" | "grasping" | "lifting" | "moving" | "placing"
+float32 progress                     # 进度(0.0-1.0)

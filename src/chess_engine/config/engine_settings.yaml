@@ -1,0 +1,64 @@
+# Stockfish引擎配置
+
+# 引擎路径
+engine_path: "/usr/games/stockfish"
+
+# 难度等级配置
+difficulty_levels:
+  beginner:
+    skill_level: 1        # Stockfish skill level (0-20)
+    time_limit: 0.5       # 思考时间限制(秒)
+    depth: 5              # 搜索深度(可选)
+    description: "适合初学者,会犯明显错误"
+
+  easy:
+    skill_level: 5
+    time_limit: 1.0
+    depth: 8
+    description: "简单难度,偶尔失误"
+
+  medium:
+    skill_level: 10
+    time_limit: 2.0
+    depth: 12
+    description: "中等难度,具有一定挑战性"
+
+  hard:
+    skill_level: 15
+    time_limit: 3.0
+    depth: 16
+    description: "困难,需要较强的国际象棋水平"
+
+  expert:
+    skill_level: 20
+    time_limit: 5.0
+    depth: 20
+    description: "专家级,接近职业水平"
+
+# 当前难度
+current_difficulty: "medium"
+
+# 引擎选项
+engine_options:
+  Threads: 2              # 使用的线程数
+  Hash: 128               # 哈希表大小(MB)
+  MultiPV: 1              # 返回的变化数量
+  Ponder: false           # 是否在对手思考时也思考
+
+# 时间控制
+time_control:
+  enabled: false          # 是否启用时间控制
+  initial_time: 600       # 初始时间(秒)
+  increment: 5            # 每步增加时间(秒)
+
+# 开局库
+opening_book:
+  enabled: false          # 是否使用开局库
+  path: ""                # 开局库文件路径
+  variety: 20             # 开局变化度(0-100)
+
+# 调试选项
+debug:
+  log_moves: true         # 记录所有走法
+  log_evaluations: true   # 记录局面评估
+  verbose: false          # 详细输出

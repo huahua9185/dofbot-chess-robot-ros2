@@ -1,0 +1,68 @@
+# 摄像头标定配置
+
+# 相机内参矩阵 (3x3)
+camera_matrix:
+  rows: 3
+  cols: 3
+  # [fx, 0,  cx]
+  # [0,  fy, cy]
+  # [0,  0,  1 ]
+  data: [800.0, 0.0, 320.0,
+         0.0, 800.0, 240.0,
+         0.0, 0.0, 1.0]
+
+# 畸变系数 (k1, k2, p1, p2, k3)
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+# 图像尺寸
+image_width: 640
+image_height: 480
+
+# 标定信息
+calibration_info:
+  calibrated: false
+  calibration_date: ""
+  reprojection_error: 0.0
+  num_images: 0
+
+# 相机设备
+camera:
+  device_id: 0            # /dev/video0
+  fps: 30                 # 帧率
+  auto_exposure: true     # 自动曝光
+  exposure: 100           # 手动曝光值(如果auto_exposure=false)
+  auto_white_balance: true
+  brightness: 50          # 亮度(0-100)
+  contrast: 50            # 对比度(0-100)
+  saturation: 50          # 饱和度(0-100)
+
+# 图像处理
+image_processing:
+  resize_width: 640       # 处理时的图像宽度
+  resize_height: 480      # 处理时的图像高度
+  gaussian_blur_size: 5   # 高斯模糊核大小
+  use_clahe: false        # 是否使用CLAHE(对比度限制自适应直方图均衡化)
+
+# ArUco检测参数
+aruco:
+  dictionary: "DICT_4X4_50"
+  marker_size: 50         # 标记大小(mm)
+  corner_ids:             # 棋盘四角的ArUco ID
+    top_left: 0           # 左上(a8)
+    top_right: 1          # 右上(h8)
+    bottom_right: 2       # 右下(h1)
+    bottom_left: 3        # 左下(a1)
+
+# 边缘检测参数
+edge_detection:
+  canny_threshold1: 50
+  canny_threshold2: 150
+  hough_threshold: 100
+  hough_min_line_length: 100
+  hough_max_line_gap: 10
+
+# 检测方法选择
+detection_method: "aruco"  # "aruco" 或 "edge"
